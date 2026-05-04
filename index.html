@@ -1,0 +1,2625 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ozvěna z.s. — Odborná péče o přírodu, zeleň a krajinu</title>
+  <meta name="description" content="Pečujeme o chráněná území, veřejnou zeleň i zahrady. Biologické průzkumy, monitoring a vzdělávání pro obce, instituce i veřejnost." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================
+       DESIGN TOKENS
+    ===================================================== */
+    :root {
+      --color-green-main: #8bbb07;
+      --color-cta: #e85d2e;
+      --color-bg-dark: #4a6a1c;
+      --color-bg-light: #ffffff;
+      --color-heading-dark: #101f0d;
+      --color-heading-light: #ffffff;
+      --color-text-primary: #101f0d;
+      --color-text-secondary: #33412f;
+      --color-border-soft: rgba(16, 31, 13, 0.14);
+      --color-surface-muted: #f5f8f0;
+
+      --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+      --font-serif: "Quicksand", "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+      --breakpoint-sm: 640px;
+      --breakpoint-md: 768px;
+      --breakpoint-lg: 1024px;
+      --breakpoint-xl: 1280px;
+
+      --nav-height: 72px;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow: 0 4px 24px rgba(16, 31, 13, 0.10);
+      --shadow-md: 0 8px 40px rgba(16, 31, 13, 0.14);
+      --transition: 0.25s ease;
+    }
+
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-text-primary);
+      background: var(--color-bg-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    ul { list-style: none; }
+
+    /* =====================================================
+       TYPOGRAPHY
+    ===================================================== */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      line-height: 1.2;
+      color: var(--color-heading-dark);
+    }
+
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 700; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; }
+    h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
+    h4 { font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    p { color: var(--color-text-secondary); line-height: 1.75; }
+
+    /* =====================================================
+       LAYOUT HELPERS
+    ===================================================== */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .container { padding-inline: 2rem; }
+    }
+
+    .section {
+      padding-block: 5rem;
+    }
+
+    .section--muted {
+      background: var(--color-surface-muted);
+    }
+
+    .section--dark {
+      background: var(--color-bg-dark);
+      color: var(--color-heading-light);
+    }
+
+    .section--dark h2,
+    .section--dark h3,
+    .section--dark h4,
+    .section--dark p {
+      color: var(--color-heading-light);
+    }
+
+    .section-label {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-green-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .section--dark .section-label {
+      color: rgba(139, 187, 7, 0.9);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
+
+    .section-header p {
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .section-header--center {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.75rem;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--color-cta);
+      color: #fff;
+      border-color: var(--color-cta);
+    }
+
+    .btn-primary:hover {
+      background: #c94e24;
+      border-color: #c94e24;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(232, 93, 46, 0.35);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-bg-dark);
+      border-color: var(--color-bg-dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-bg-dark);
+      color: #fff;
+    }
+
+    .btn-green {
+      background: var(--color-green-main);
+      color: var(--color-heading-dark);
+      border-color: var(--color-green-main);
+    }
+
+    .btn-green:hover {
+      background: #79a606;
+      border-color: #79a606;
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================
+       NAVIGATION
+    ===================================================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+
+    .nav.scrolled {
+      background: var(--color-bg-dark);
+      box-shadow: 0 2px 20px rgba(16, 31, 13, 0.25);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .nav-logo {
+      flex-shrink: 0;
+    }
+
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-links a {
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.88);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-cta { display: inline-flex; }
+    }
+
+    .nav-hamburger {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 8px;
+      transition: var(--transition);
+    }
+
+    .nav-hamburger:hover { background: rgba(255,255,255,0.18); }
+
+    .nav-hamburger span {
+      display: block;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (min-width: 768px) {
+      .nav-hamburger { display: none; }
+    }
+
+    /* Mobile menu */
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: var(--nav-height) 0 0 0;
+      background: var(--color-bg-dark);
+      z-index: 999;
+      flex-direction: column;
+      padding: 1.5rem;
+      gap: 0.5rem;
+      overflow-y: auto;
+    }
+
+    .nav-mobile.open { display: flex; }
+
+    .nav-mobile a {
+      display: block;
+      padding: 1rem 1.25rem;
+      color: rgba(255,255,255,0.88);
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .nav-mobile a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+    .nav-mobile .btn {
+      margin-top: 1rem;
+      text-align: center;
+      justify-content: center;
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--color-bg-dark);
+    }
+
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    .hero-slide.active { opacity: 1; }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(16, 31, 13, 0.78) 0%,
+        rgba(74, 106, 28, 0.55) 60%,
+        rgba(16, 31, 13, 0.42) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding-top: var(--nav-height);
+      padding-bottom: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(139, 187, 7, 0.2);
+      border: 1px solid rgba(139, 187, 7, 0.5);
+      color: var(--color-green-main);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      color: #fff;
+      max-width: 720px;
+      margin-bottom: 1.25rem;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: default;
+    }
+
+    .hero h1:hover {
+      transform: scale(1.06) rotate(3deg);
+    }
+
+    .hero-lead {
+      color: rgba(255,255,255,0.82);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      max-width: 580px;
+      margin-bottom: 2.25rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.875rem;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hero-scroll:hover { color: rgba(255,255,255,0.8); }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    /* Slide indicators */
+    .hero-indicators {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .hero-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .hero-indicator.active {
+      background: var(--color-green-main);
+      height: 24px;
+      border-radius: 3px;
+    }
+
+    /* =====================================================
+       TRUST BAR
+    ===================================================== */
+    .trust-bar {
+      background: var(--color-heading-dark);
+      padding-block: 1.25rem;
+    }
+
+    .trust-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .trust-item svg {
+      flex-shrink: 0;
+      color: var(--color-green-main);
+    }
+
+    /* =====================================================
+       SERVICES
+    ===================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border-soft);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(139, 187, 7, 0.3);
+    }
+
+    .service-card-image {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .service-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-card-image img {
+      transform: scale(1.05);
+    }
+
+    .service-card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--color-surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      flex-shrink: 0;
+    }
+
+    .service-icon svg {
+      width: 24px;
+      height: 24px;
+      color: var(--color-bg-dark);
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .service-card ul {
+      margin-bottom: 1.25rem;
+    }
+
+    .service-card ul li {
+      font-size: 0.875rem;
+      color: var(--color-text-secondary);
+      padding: 0.2rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .service-card ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.6rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-green-main);
+    }
+
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--color-bg-dark);
+      margin-top: auto;
+      transition: var(--transition);
+    }
+
+    .service-link:hover { color: var(--color-green-main); gap: 0.7rem; }
+
+    /* =====================================================
+       WHY OZVENA
+    ===================================================== */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .why-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .why-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .why-number {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.12);
+      line-height: 1;
+      margin-bottom: -0.5rem;
+    }
+
+    .why-card h3 {
+      font-size: 1.2rem;
+    }
+
+    .why-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .why-divider {
+      width: 40px;
+      height: 3px;
+      background: var(--color-green-main);
+      border-radius: 2px;
+    }
+
+    /* =====================================================
+       FOR WHOM
+    ===================================================== */
+    .whom-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .whom-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .whom-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .whom-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      border: 1px solid var(--color-border-soft);
+      transition: var(--transition);
+    }
+
+    .whom-card:hover {
+      border-color: var(--color-green-main);
+      box-shadow: var(--shadow);
+    }
+
+    .whom-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--color-surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .whom-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--color-bg-dark);
+    }
+
+    .whom-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .whom-card p {
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    /* =====================================================
+       REFERENCES
+    ===================================================== */
+    .refs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .refs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .refs-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .ref-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border-soft);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .ref-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ref-card-image {
+      height: 180px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ref-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .ref-card:hover .ref-card-image img { transform: scale(1.06); }
+
+    .ref-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: var(--color-bg-dark);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ref-card-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ref-meta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-green-main);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .ref-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.625rem;
+      line-height: 1.35;
+    }
+
+    .ref-card p {
+      font-size: 0.875rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .ref-result {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: var(--color-surface-muted);
+      border-radius: 8px;
+      border-left: 3px solid var(--color-green-main);
+      font-size: 0.82rem;
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* =====================================================
+       GALLERY
+    ===================================================== */
+    .gallery-section {
+      background: var(--color-heading-dark);
+      padding-block: 4rem;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 170px;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 195px; }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 215px; }
+      .gallery-item:nth-child(1) { grid-row: span 2; }
+      .gallery-item:nth-child(9) { grid-row: span 2; }
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      background: #0a1207;
+      display: block;
+      width: 100%;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img,
+    .gallery-item:focus-visible img { transform: scale(1.07); }
+
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 14, 5, 0.85) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0.875rem;
+    }
+
+    .gallery-item:hover .gallery-item-overlay,
+    .gallery-item:focus-visible .gallery-item-overlay { opacity: 1; }
+
+    .gallery-item-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-green-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .gallery-item-name {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    /* ─── Lightbox ───────────────────────────────────── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(4, 9, 3, 0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: min(88vw, 1060px);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      display: block;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-caption {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .lightbox-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-green-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .lightbox-name {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+      position: fixed;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease;
+      z-index: 2001;
+    }
+
+    .lightbox-close {
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 44px;
+      height: 44px;
+    }
+
+    .lightbox-close:hover { background: rgba(232, 93, 46, 0.55); }
+
+    .lightbox-prev,
+    .lightbox-next {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+    }
+
+    .lightbox-prev:hover,
+    .lightbox-next:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .lightbox-prev { left: 1rem; }
+    .lightbox-next { right: 1rem; }
+
+    .lightbox-counter {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.32);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      z-index: 2001;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 639px) {
+      .lightbox-prev { left: 0.4rem; }
+      .lightbox-next { right: 0.4rem; }
+      .lightbox-prev, .lightbox-next { width: 40px; height: 40px; }
+    }
+
+    /* =====================================================
+       CONTACT
+    ===================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    }
+
+    .contact-info h2 {
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-detail-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(139, 187, 7, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-detail-icon svg {
+      width: 20px;
+      height: 20px;
+      color: var(--color-green-main);
+    }
+
+    .contact-detail-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .contact-detail-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .contact-detail-value {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .contact-detail-value a {
+      transition: var(--transition);
+    }
+
+    .contact-detail-value a:hover { color: var(--color-green-main); }
+
+    /* Form */
+    .contact-form {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.04em;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .form-group select option {
+      background: var(--color-bg-dark);
+      color: #fff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-green-main);
+      background: rgba(139, 187, 7, 0.06);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      margin-top: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .form-submit-row {
+      margin-top: 1.25rem;
+    }
+
+    .form-submit-row .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    .footer {
+      background: var(--color-heading-dark);
+      padding-block: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner { grid-template-columns: 1.5fr 1fr 1fr; }
+    }
+
+    .footer-brand img { height: 40px; width: auto; margin-bottom: 1rem; }
+
+    .footer-brand p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-col ul a {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      transition: var(--transition);
+    }
+
+    .footer-col ul a:hover { color: var(--color-green-main); }
+
+    .footer-bottom {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-legal a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      transition: var(--transition);
+    }
+
+    .footer-legal a:hover { color: rgba(255,255,255,0.6); }
+
+    /* =====================================================
+       BACK TO TOP
+    ===================================================== */
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 500;
+      width: 44px;
+      height: 44px;
+      background: var(--color-bg-dark);
+      color: #fff;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--transition), transform var(--transition);
+      pointer-events: none;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--color-green-main);
+      color: var(--color-heading-dark);
+    }
+
+    /* =====================================================
+       FADE-IN ANIMATION
+    ===================================================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .fade-in:nth-child(1) { transition-delay: 0.05s; }
+    .fade-in:nth-child(2) { transition-delay: 0.12s; }
+    .fade-in:nth-child(3) { transition-delay: 0.19s; }
+    .fade-in:nth-child(4) { transition-delay: 0.26s; }
+    .fade-in:nth-child(5) { transition-delay: 0.33s; }
+    .fade-in:nth-child(6) { transition-delay: 0.40s; }
+
+    /* =====================================================
+       DARK MODE
+    ===================================================== */
+    html[data-theme="dark"] {
+      --color-bg-light: #131d0e;
+      --color-surface-muted: #182415;
+      --color-text-primary: #d8ecc0;
+      --color-text-secondary: #8aaa70;
+      --color-border-soft: rgba(139, 187, 7, 0.2);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 8px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    html[data-theme="dark"] h1,
+    html[data-theme="dark"] h2,
+    html[data-theme="dark"] h3,
+    html[data-theme="dark"] h4 {
+      color: #e2f0ce;
+    }
+
+    html[data-theme="dark"] .hero h1 {
+      color: #fff;
+    }
+
+    html[data-theme="dark"] .section--dark h2,
+    html[data-theme="dark"] .section--dark h3,
+    html[data-theme="dark"] .section--dark h4,
+    html[data-theme="dark"] .section--dark p {
+      color: var(--color-heading-light);
+    }
+
+    html[data-theme="dark"] .trust-bar {
+      background: var(--color-green-main);
+    }
+
+    html[data-theme="dark"] .trust-item {
+      color: var(--color-heading-dark);
+    }
+
+    html[data-theme="dark"] .trust-item svg {
+      color: var(--color-heading-dark);
+    }
+
+    html[data-theme="dark"] .footer h4 {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    html[data-theme="dark"] .service-card,
+    html[data-theme="dark"] .whom-card,
+    html[data-theme="dark"] .ref-card {
+      background: #1a2c12;
+      border-color: rgba(139, 187, 7, 0.18);
+    }
+
+    html[data-theme="dark"] .service-icon,
+    html[data-theme="dark"] .whom-icon {
+      background: rgba(139, 187, 7, 0.1);
+    }
+
+    html[data-theme="dark"] .service-icon svg,
+    html[data-theme="dark"] .whom-icon svg {
+      color: var(--color-green-main);
+    }
+
+    html[data-theme="dark"] .service-link {
+      color: var(--color-green-main);
+    }
+
+    html[data-theme="dark"] .ref-result {
+      background: rgba(139, 187, 7, 0.08);
+    }
+
+    html[data-theme="dark"] .btn-outline {
+      color: var(--color-green-main);
+      border-color: var(--color-green-main);
+    }
+
+    html[data-theme="dark"] .btn-outline:hover {
+      background: var(--color-green-main);
+      color: var(--color-heading-dark);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .theme-toggle .icon-sun { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* =====================================================
+       FOCUS / ACCESSIBILITY
+    ===================================================== */
+    :focus-visible {
+      outline: 3px solid var(--color-green-main);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* =====================================================
+       UTILITIES
+    ===================================================== */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      border: 0;
+    }
+  </style>
+  <script>
+    (function() {
+      var s = localStorage.getItem('ozvena-theme');
+      var p = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (s === 'dark' || (!s && p)) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- =====================================================
+       NAVIGATION
+  ===================================================== -->
+  <nav class="nav" id="nav" aria-label="Hlavní navigace">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="#uvod" class="nav-logo" aria-label="Ozvěna z.s. — zpět nahoru">
+          <img src="logo/ozvena-logo-white.png" alt="Ozvěna z.s." />
+        </a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="#sluzby">Služby</a></li>
+          <li><a href="#proc-ozvena">Proč Ozvěna</a></li>
+          <li><a href="#pro-koho">Pro koho</a></li>
+          <li><a href="#reference">Reference</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <a href="#kontakt" class="btn btn-primary nav-cta">Napište nám</a>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Přepnout tmavý/světlý režim">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <button class="nav-hamburger" id="hamburger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <nav class="nav-mobile" id="mobile-menu" aria-label="Mobilní navigace" aria-hidden="true">
+    <a href="#sluzby" class="nav-mobile-link">Služby</a>
+    <a href="#proc-ozvena" class="nav-mobile-link">Proč Ozvěna</a>
+    <a href="#pro-koho" class="nav-mobile-link">Pro koho</a>
+    <a href="#reference" class="nav-mobile-link">Reference</a>
+    <a href="#kontakt" class="nav-mobile-link">Kontakt</a>
+    <a href="#kontakt" class="btn btn-primary">Napište nám</a>
+  </nav>
+
+
+  <!-- =====================================================
+       HERO
+  ===================================================== -->
+  <section class="hero" id="uvod" aria-label="Úvod">
+
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide active" style="background-image: url('fotky/hero2 - Kácení stromů.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('fotky/pece-o-zelen/Péče o krajinu-1707x1280.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('fotky/pece-o-zelen/Kosení luk-1745x1280.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('fotky/hero3 - Rosnička zelená na větvi.jpg')"></div>
+      <div class="hero-slide" style="background-image: url('fotky/pece-o-zelen/Krajina rozednění-1706x1280.JPG')"></div>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        Péče o přírodu a krajinu od roku 2015
+      </div>
+      <h1>Odborná péče o přírodu, zeleň a místa, na kterých záleží.</h1>
+      <p class="hero-lead">
+        Pečujeme o chráněná území, veřejnou zeleň i zahrady. Zajišťujeme biologické průzkumy, monitoring a vzdělávání pro obce, instituce i veřejnost.
+      </p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-primary">
+          Potřebuji pomoct s územím
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+        <a href="#sluzby" class="btn btn-secondary">Zobrazit služby</a>
+      </div>
+    </div>
+
+    <div class="hero-indicators" aria-label="Obrázky na pozadí" role="tablist">
+      <button class="hero-indicator active" aria-label="Obrázek 1" aria-selected="true" role="tab" data-slide="0"></button>
+      <button class="hero-indicator" aria-label="Obrázek 2" aria-selected="false" role="tab" data-slide="1"></button>
+      <button class="hero-indicator" aria-label="Obrázek 3" aria-selected="false" role="tab" data-slide="2"></button>
+      <button class="hero-indicator" aria-label="Obrázek 4" aria-selected="false" role="tab" data-slide="3"></button>
+      <button class="hero-indicator" aria-label="Obrázek 5" aria-selected="false" role="tab" data-slide="4"></button>
+    </div>
+
+    <a href="#sluzby" class="hero-scroll" aria-label="Přejít na sekci Služby">
+      <div class="hero-scroll-line" aria-hidden="true"></div>
+      Scroll
+    </a>
+
+  </section>
+
+
+  <!-- =====================================================
+       TRUST BAR
+  ===================================================== -->
+  <div class="trust-bar" aria-label="Klíčové vlastnosti">
+    <div class="container">
+      <div class="trust-bar-inner">
+        <div class="trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Odborná péče v terénu
+        </div>
+        <div class="trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          Biologické znalosti i praktická realizace
+        </div>
+        <div class="trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Obce, instituce, firmy i soukromí klienti
+        </div>
+        <div class="trust-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Středočeský kraj a okolí
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       SERVICES
+  ===================================================== -->
+  <section class="section" id="sluzby" aria-labelledby="sluzby-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-label">Naše služby</p>
+        <h2 id="sluzby-heading">Co pro vás uděláme</h2>
+        <p>Od průzkumu po péči v terénu. Pokrýváme celý rozsah práce s krajinou a zelení — od biologických podkladů přes odborný management až po vzdělávání a osvětu.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Card 1 -->
+        <article class="service-card fade-in" aria-labelledby="sluzba-1">
+          <div class="service-card-image">
+            <img src="fotky/pece-o-zelen/Péče o chráněná uzemí-1706x1280.JPG"
+                 alt="Péče o chráněná území — kosení louky" loading="lazy" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 id="sluzba-1">Péče o chráněná území</h3>
+            <p>Odborný management přírodně cenných lokalit — od návrhu zásahu po realizaci.</p>
+            <ul aria-label="Konkrétní činnosti">
+              <li>Kosení luk, mokřadů a stepních lokalit</li>
+              <li>Redukce keřů a náletových dřevin</li>
+              <li>Management zaměřený na cílové druhy</li>
+              <li>Péče o přírodní rezervace a památky</li>
+            </ul>
+            <a href="#kontakt" class="service-link">
+              Poptat péči o lokalitu
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="service-card fade-in" aria-labelledby="sluzba-2">
+          <div class="service-card-image">
+            <img src="fotky/pece-o-zelen/Péče o zeleň-1707x1280.JPG"
+                 alt="Péče o veřejnou zeleň — park a trávník" loading="lazy" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 3l14 9-14 9V3z"/>
+                <path d="M19 12H5"/>
+              </svg>
+            </div>
+            <h3 id="sluzba-2">Veřejná zeleň a zahrady</h3>
+            <p>Systematická péče o parky, trávníky, stromy, keře a soukromé zahrady s důrazem na bezpečnost a dlouhodobost.</p>
+            <ul aria-label="Konkrétní činnosti">
+              <li>Sečení travnatých ploch a parků</li>
+              <li>Bezpečnostní a výchovné řezy stromů</li>
+              <li>Výsadby a obnova zanedbaných ploch</li>
+              <li>Arboristika a práce ve výškách</li>
+            </ul>
+            <a href="#kontakt" class="service-link">
+              Poptat péči o zeleň
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="service-card fade-in" aria-labelledby="sluzba-3">
+          <div class="service-card-image">
+            <img src="fotky/rostliny/Koniklec luční (Pulsatilla pratensis)-1707x1280.JPG"
+                 alt="Botanický průzkum — koniklec luční" loading="lazy" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+            </div>
+            <h3 id="sluzba-3">Biologické průzkumy a monitoring</h3>
+            <p>Mapujeme druhy na lokalitě a připravujeme odborný podklad pro správné rozhodování.</p>
+            <ul aria-label="Konkrétní činnosti">
+              <li>Botanické a zoologické průzkumy</li>
+              <li>Monitoring ohrožených druhů</li>
+              <li>Inventarizace zeleně</li>
+              <li>Podklady pro územní řízení</li>
+            </ul>
+            <a href="#kontakt" class="service-link">
+              Poptat biologický průzkum
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="service-card fade-in" aria-labelledby="sluzba-4">
+          <div class="service-card-image">
+            <img src="fotky/obratlovci/Rosnička zelená (Hyla arborea)-1707x1280.JPG"
+                 alt="Environmentální vzdělávání — rosnička zelená" loading="lazy" />
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <h3 id="sluzba-4">Vzdělávání a osvěta</h3>
+            <p>Připravíme exkurzi, seminář nebo přednášku, která lidem ukáže přírodu přímo v terénu.</p>
+            <ul aria-label="Konkrétní činnosti">
+              <li>Terénní exkurze pro školy i veřejnost</li>
+              <li>Přednášky a semináře</li>
+              <li>Programy pro obce a instituce</li>
+              <li>Informační akce a výstavy</li>
+            </ul>
+            <a href="#kontakt" class="service-link">
+              Domluvit vzdělávací akci
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       WHY OZVENA
+  ===================================================== -->
+  <section class="section section--dark" id="proc-ozvena" aria-labelledby="proc-heading">
+    <div class="container">
+
+      <div class="section-header section-header--center">
+        <p class="section-label">Proč Ozvěna</p>
+        <h2 id="proc-heading">Odbornost, terénní zkušenost a srozumitelnost v jednom</h2>
+        <p>Propojujeme biologické znalosti, praktický management a schopnost věci vysvětlit. Nejsme jen dodavatel sečení — jsme partner, který rozumí krajině i lidem.</p>
+      </div>
+
+      <div class="why-grid">
+
+        <div class="why-card fade-in">
+          <div class="why-number" aria-hidden="true">01</div>
+          <div class="why-divider"></div>
+          <h3>Odborně podložená péče</h3>
+          <p>Každý zásah vychází z charakteru místa, druhů a cíle péče. Nepracujeme mechanicky — každá lokalita dostane přístup, který odpovídá její hodnotě.</p>
+        </div>
+
+        <div class="why-card fade-in">
+          <div class="why-number" aria-hidden="true">02</div>
+          <div class="why-divider"></div>
+          <h3>Praktická realizace v terénu</h3>
+          <p>Ozvěna není jen konzultant. Umí práci fyzicky provést — od kosení mokřadní louky přes kácení rizikového stromu až po výsadbu s místní školou.</p>
+        </div>
+
+        <div class="why-card fade-in">
+          <div class="why-number" aria-hidden="true">03</div>
+          <div class="why-divider"></div>
+          <h3>Citlivost k přírodním hodnotám</h3>
+          <p>Víme, že péče o chráněné území je jiná než běžná údržba. Nezasahujeme bez pochopení kontextu — pracujeme s ohledem na lokalitu, biotop a cílové druhy.</p>
+        </div>
+
+        <div class="why-card fade-in">
+          <div class="why-number" aria-hidden="true">04</div>
+          <div class="why-divider"></div>
+          <h3>Srozumitelná komunikace</h3>
+          <p>Klient ví, co se bude dělat, proč se to bude dělat a jaký výsledek může čekat. Umíme vysvětlit odborné téma starostovi, správci parku i člověku z veřejnosti.</p>
+        </div>
+
+        <div class="why-card fade-in">
+          <div class="why-number" aria-hidden="true">05</div>
+          <div class="why-divider"></div>
+          <h3>Šíře služeb pod jednou střechou</h3>
+          <p>Od biologického průzkumu přes management lokality až po praktickou údržbu zeleně. Nemusíte koordinovat více dodavatelů — zvládneme celý rozsah péče.</p>
+        </div>
+
+        <div class="why-card fade-in">
+          <div class="why-number" aria-hidden="true">06</div>
+          <div class="why-divider"></div>
+          <h3>Dlouhodobá spolupráce</h3>
+          <p>Nepřijdeme jednou a odjedeme. Zajišťujeme pravidelnou péči, sledujeme vývoj lokality a přizpůsobujeme zásahy tomu, jak se místo v průběhu sezón mění.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       FOR WHOM
+  ===================================================== -->
+  <section class="section section--muted" id="pro-koho" aria-labelledby="prokoho-heading">
+    <div class="container">
+
+      <div class="section-header section-header--center">
+        <p class="section-label">Pro koho pracujeme</p>
+        <h2 id="prokoho-heading">Pomáháme rozmanitým klientům</h2>
+        <p>Ať jste obec, instituce, firma nebo soukromá osoba — najdeme přístup, který dává smysl vašemu zadání i přírodě.</p>
+      </div>
+
+      <div class="whom-grid">
+
+        <article class="whom-card fade-in" aria-labelledby="komu-1">
+          <div class="whom-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <h3 id="komu-1">Obce a města</h3>
+          <p>Pomáháme pečovat o veřejnou zeleň, parky, hřbitovy i přírodně cenné lokality v majetku obce. Umíme zásahy vysvětlit a obhájit i vůči veřejnosti.</p>
+        </article>
+
+        <article class="whom-card fade-in" aria-labelledby="komu-2">
+          <div class="whom-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 id="komu-2">Instituce a správa území</h3>
+          <p>Pracujeme s krajskými správami, AOPK ČR i dalšími institucemi na odborném managementu chráněných území a přírodních rezervací.</p>
+        </article>
+
+        <article class="whom-card fade-in" aria-labelledby="komu-3">
+          <div class="whom-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            </svg>
+          </div>
+          <h3 id="komu-3">Firmy</h3>
+          <p>Postaráme se o areálovou zeleň, bezpečnost stromů i reprezentativní venkovní prostředí. Pracujeme spolehlivě a předvídatelně i v provozním kontextu.</p>
+        </article>
+
+        <article class="whom-card fade-in" aria-labelledby="komu-4">
+          <div class="whom-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3 id="komu-4">Soukromí klienti</h3>
+          <p>Péče o zahradu, živý plot, stromy nebo obnova zanedbaných ploch. Poradíme, co je správný zásah, a práci i provedeme.</p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       GALLERY
+  ===================================================== -->
+  <section class="gallery-section" id="galerie" aria-labelledby="gallery-heading">
+    <div class="container">
+      <div class="gallery-header">
+        <p class="section-label">Ukázky z terénu</p>
+        <h2 id="gallery-heading" style="color:#fff; margin-top:0.5rem;">Co vidíme v přírodě</h2>
+      </div>
+      <div class="gallery-grid" role="list">
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/pece-o-zelen/Péče o krajinu-1707x1280.jpg"
+          data-name="Péče o krajinu" data-cat="Péče o zeleň"
+          aria-label="Zobrazit: Péče o krajinu">
+          <img src="fotky/pece-o-zelen/Péče o krajinu-1707x1280.jpg" alt="Péče o krajinu" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Péče o zeleň</span>
+            <span class="gallery-item-name">Péče o krajinu</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/bezobratli/Vážka ploská (Libellula depressa)-1707x1280.JPG"
+          data-name="Vážka ploská (Libellula depressa)" data-cat="Bezobratlí"
+          aria-label="Zobrazit: Vážka ploská">
+          <img src="fotky/bezobratli/Vážka ploská (Libellula depressa)-1707x1280.JPG" alt="Vážka ploská — Libellula depressa" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Bezobratlí</span>
+            <span class="gallery-item-name">Vážka ploská</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/rostliny/Kosatec sibiřský (Iris sibirica)-1707x1280.jpg"
+          data-name="Kosatec sibiřský (Iris sibirica)" data-cat="Rostliny"
+          aria-label="Zobrazit: Kosatec sibiřský">
+          <img src="fotky/rostliny/Kosatec sibiřský (Iris sibirica)-1707x1280.jpg" alt="Kosatec sibiřský — Iris sibirica" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Rostliny</span>
+            <span class="gallery-item-name">Kosatec sibiřský</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/bezobratli/Roháč obecný (Lucanus cervus)-1920x1275.JPG"
+          data-name="Roháč obecný (Lucanus cervus)" data-cat="Bezobratlí"
+          aria-label="Zobrazit: Roháč obecný">
+          <img src="fotky/bezobratli/Roháč obecný (Lucanus cervus)-1920x1275.JPG" alt="Roháč obecný — Lucanus cervus" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Bezobratlí</span>
+            <span class="gallery-item-name">Roháč obecný</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/pece-o-zelen/Kosení luk-1745x1280.jpg"
+          data-name="Kosení luk" data-cat="Péče o zeleň"
+          aria-label="Zobrazit: Kosení luk">
+          <img src="fotky/pece-o-zelen/Kosení luk-1745x1280.jpg" alt="Kosení luk" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Péče o zeleň</span>
+            <span class="gallery-item-name">Kosení luk</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/obratlovci/Mlok skvrnitý (Salamandra salamandra)-1706x1280.JPG"
+          data-name="Mlok skvrnitý (Salamandra salamandra)" data-cat="Obratlovci"
+          aria-label="Zobrazit: Mlok skvrnitý">
+          <img src="fotky/obratlovci/Mlok skvrnitý (Salamandra salamandra)-1706x1280.JPG" alt="Mlok skvrnitý — Salamandra salamandra" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Obratlovci</span>
+            <span class="gallery-item-name">Mlok skvrnitý</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/rostliny/Koniklec luční (Pulsatilla pratensis)-1707x1280.JPG"
+          data-name="Koniklec luční (Pulsatilla pratensis)" data-cat="Rostliny"
+          aria-label="Zobrazit: Koniklec luční">
+          <img src="fotky/rostliny/Koniklec luční (Pulsatilla pratensis)-1707x1280.JPG" alt="Koniklec luční — Pulsatilla pratensis" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Rostliny</span>
+            <span class="gallery-item-name">Koniklec luční</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/pece-o-zelen/Sázava a Medník-1707x1280.JPG"
+          data-name="Sázava a Medník" data-cat="Krajina"
+          aria-label="Zobrazit: Sázava a Medník">
+          <img src="fotky/pece-o-zelen/Sázava a Medník-1707x1280.JPG" alt="Řeka Sázava a přírodní rezervace Medník" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Krajina</span>
+            <span class="gallery-item-name">Sázava a Medník</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/pece-o-zelen/Rybník Voleška-1707x1280.JPG"
+          data-name="Rybník Voleška" data-cat="Krajina"
+          aria-label="Zobrazit: Rybník Voleška">
+          <img src="fotky/pece-o-zelen/Rybník Voleška-1707x1280.JPG" alt="Rybník Voleška — přírodní lokalita" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Krajina</span>
+            <span class="gallery-item-name">Rybník Voleška</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/obratlovci/Ještěrka obecná (Lacerta agilis)-1706x1280.JPG"
+          data-name="Ještěrka obecná (Lacerta agilis)" data-cat="Obratlovci"
+          aria-label="Zobrazit: Ještěrka obecná">
+          <img src="fotky/obratlovci/Ještěrka obecná (Lacerta agilis)-1706x1280.JPG" alt="Ještěrka obecná — Lacerta agilis" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Obratlovci</span>
+            <span class="gallery-item-name">Ještěrka obecná</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/bezobratli/Martináč hrušňový (Saturnia pyri)-1707x1280.jpg"
+          data-name="Martináč hrušňový (Saturnia pyri)" data-cat="Bezobratlí"
+          aria-label="Zobrazit: Martináč hrušňový">
+          <img src="fotky/bezobratli/Martináč hrušňový (Saturnia pyri)-1707x1280.jpg" alt="Martináč hrušňový — Saturnia pyri" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Bezobratlí</span>
+            <span class="gallery-item-name">Martináč hrušňový</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/rostliny/Sasanka hajní (Anemone nemorosa)-1707x1280.JPG"
+          data-name="Sasanka hajní (Anemone nemorosa)" data-cat="Rostliny"
+          aria-label="Zobrazit: Sasanka hajní">
+          <img src="fotky/rostliny/Sasanka hajní (Anemone nemorosa)-1707x1280.JPG" alt="Sasanka hajní — Anemone nemorosa" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Rostliny</span>
+            <span class="gallery-item-name">Sasanka hajní</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/bezobratli/Modrásek jehlicový (Polyommatus icarus)-1706x1280.JPG"
+          data-name="Modrásek jehlicový (Polyommatus icarus)" data-cat="Bezobratlí"
+          aria-label="Zobrazit: Modrásek jehlicový">
+          <img src="fotky/bezobratli/Modrásek jehlicový (Polyommatus icarus)-1706x1280.JPG" alt="Modrásek jehlicový — Polyommatus icarus" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Bezobratlí</span>
+            <span class="gallery-item-name">Modrásek jehlicový</span>
+          </div>
+        </button>
+
+        <button class="gallery-item fade-in" role="listitem"
+          data-src="fotky/rostliny/Prstnatec májový (Dactylorhiza majalis)-1706x1280.JPG"
+          data-name="Prstnatec májový (Dactylorhiza majalis)" data-cat="Rostliny"
+          aria-label="Zobrazit: Prstnatec májový">
+          <img src="fotky/rostliny/Prstnatec májový (Dactylorhiza majalis)-1706x1280.JPG" alt="Prstnatec májový — ohrožená orchidej" loading="lazy" />
+          <div class="gallery-item-overlay" aria-hidden="true">
+            <span class="gallery-item-label">Rostliny</span>
+            <span class="gallery-item-name">Prstnatec májový</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Náhled fotografie">
+    <span class="lightbox-counter" id="lb-counter" aria-live="polite"></span>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lb-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <p class="lightbox-cat" id="lb-cat"></p>
+        <p class="lightbox-name" id="lb-name"></p>
+      </div>
+    </div>
+    <button class="lightbox-close" id="lb-close" aria-label="Zavřít">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button class="lightbox-prev" id="lb-prev" aria-label="Předchozí fotografie">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button class="lightbox-next" id="lb-next" aria-label="Další fotografie">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+
+
+  <!-- =====================================================
+       REFERENCES
+  ===================================================== -->
+  <section class="section" id="reference" aria-labelledby="reference-heading">
+    <div class="container">
+
+      <div class="section-header section-header--center">
+        <p class="section-label">Reference a realizace</p>
+        <h2 id="reference-heading">Konkrétní práce, konkrétní výsledky</h2>
+        <p>Pečujeme o konkrétní lokality, ne abstraktní projekty. Výběr realizací, které ukazují šíři naší práce.</p>
+      </div>
+
+      <div class="refs-grid">
+
+        <article class="ref-card fade-in" aria-labelledby="ref-1">
+          <div class="ref-card-image">
+            <img src="fotky/pece-o-zelen/Péče o chráněná uzemí-1706x1280.JPG"
+                 alt="Management chráněného území" loading="lazy" />
+            <span class="ref-tag">Chráněná území</span>
+          </div>
+          <div class="ref-card-body">
+            <p class="ref-meta">Středočeský kraj</p>
+            <h3 id="ref-1">Péče o zvláště chráněná území</h3>
+            <p>Čtyřletá péče o přírodně cenné lokality Netřebská slaniska, Minická skála, Branžovy a Písečný přesyp u Osečku ve spolupráci se Středočeským krajem.</p>
+            <div class="ref-result">
+              Stabilizace lokalit a kontinuální péče o jejich přírodní hodnotu po celou dobu spolupráce.
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card fade-in" aria-labelledby="ref-2">
+          <div class="ref-card-image">
+            <img src="fotky/pece-o-zelen/Kosení luk-1745x1280.jpg"
+                 alt="Kosení mokřadní louky" loading="lazy" />
+            <span class="ref-tag">Management lokalit</span>
+          </div>
+          <div class="ref-card-body">
+            <p class="ref-meta">Mníšek pod Brdy</p>
+            <h3 id="ref-2">Obnova péče o lokalitu Sýkorník</h3>
+            <p>Louky u rybníku Sýkorník byly dlouhodobě bez managementu. Ve spolupráci s organizacemi ZO ČSOP Zvoneček a Hnutím Brontosaurus jsme obnovili pravidelnou péči o tento významný krajinný prvek.</p>
+            <div class="ref-result">
+              Navrácení pravidelného managementu a zlepšení podmínek pro chráněné druhy.
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card fade-in" aria-labelledby="ref-3">
+          <div class="ref-card-image">
+            <img src="fotky/rostliny/Kapky vody na listu trávy-1920x1275.JPG"
+                 alt="Botanický průzkum" loading="lazy" />
+            <span class="ref-tag">Biologické průzkumy</span>
+          </div>
+          <div class="ref-card-body">
+            <p class="ref-meta">Transekt Březová–Okrouhlo</p>
+            <h3 id="ref-3">Sčítání kání — Akce Buteo</h3>
+            <p>Zapojení do celorepublikového monitoringu dravců — jedné z nejdéle probíhajících akcí svého druhu v ČR. Terénní mapování populace kání na přiděleném transektu.</p>
+            <div class="ref-result">
+              Přispění k celostátním datům o výskytu a početnosti kání lesních.
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card fade-in" aria-labelledby="ref-4">
+          <div class="ref-card-image">
+            <img src="fotky/pece-o-zelen/Péče o krajinu-1707x1280.jpg"
+                 alt="Krajinářský návrh a výsadba" loading="lazy" />
+            <span class="ref-tag">Výsadby a návrhy</span>
+          </div>
+          <div class="ref-card-body">
+            <p class="ref-meta">Vrané nad Vltavou</p>
+            <h3 id="ref-4">Výsadba ovocných stromů se školou</h3>
+            <p>Ideová studie uspořádání zeleně u základní školy a následná realizace — ve spolupráci se žáky jsme vysadili 10 třešní podle navržené studie.</p>
+            <div class="ref-result">
+              Nová výsadba v krajině, posílení vztahu dětí k přírodě a konkrétní výsledek v prostoru školy.
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card fade-in" aria-labelledby="ref-5">
+          <div class="ref-card-image">
+            <img src="fotky/bezobratli/Martináč hrušňový (Saturnia pyri)-1707x1280.jpg"
+                 alt="Monitoring motýlů a hmyzu" loading="lazy" />
+            <span class="ref-tag">Monitoring</span>
+          </div>
+          <div class="ref-card-body">
+            <p class="ref-meta">Přírodní památka</p>
+            <h3 id="ref-5">Péče o přírodní památku Minická skála</h3>
+            <p>Zajišťujeme odbornou péči o cennou lokalitu s výskytem chráněných druhů. Management probíhá na základě výběrového řízení a odborného plánu péče.</p>
+            <div class="ref-result">
+              Dlouhodobě udržovaný stav lokality a stabilní podmínky pro chráněné druhy.
+            </div>
+          </div>
+        </article>
+
+        <article class="ref-card fade-in" aria-labelledby="ref-6">
+          <div class="ref-card-image">
+            <img src="fotky/pece-o-zelen/Krajina rozednění-1706x1280.JPG"
+                 alt="Revitalizace krajiny při úsvitu" loading="lazy" />
+            <span class="ref-tag">Vzdělávání</span>
+          </div>
+          <div class="ref-card-body">
+            <p class="ref-meta">Školy a veřejnost</p>
+            <h3 id="ref-6">Terénní vzdělávací programy</h3>
+            <p>Přednášky, exkurze a semináře pro školy, obce a veřejnost. Ukazujeme přírodní hodnoty konkrétních lokalit přímo v terénu — bez odborného balastu.</p>
+            <div class="ref-result">
+              Lepší vztah účastníků k přírodě v okolí a srozumitelnější orientace v tématu péče o krajinu.
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       CONTACT
+  ===================================================== -->
+  <section class="section section--dark" id="kontakt" aria-labelledby="kontakt-heading">
+    <div class="container">
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <p class="section-label">Kontakt</p>
+          <h2 id="kontakt-heading">Napište nám, s jakou lokalitou potřebujete pomoct.</h2>
+          <p>Čím konkrétněji popíšete situaci a přiložíte fotografie, tím lépe dokážeme navrhnout další krok.</p>
+
+          <div class="contact-details" aria-label="Kontaktní informace">
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.49 12 19.79 19.79 0 0 1 1.45 3.4 2 2 0 0 1 3.45 1.22h3a2 2 0 0 1 2 1.72c.12.96.37 1.9.73 2.81a2 2 0 0 1-.45 2.11L7.91 9.05a16 16 0 0 0 6 6l1.21-1.21a2 2 0 0 1 2.11-.45c.91.36 1.85.61 2.81.73a2 2 0 0 1 1.72 2.03z"/>
+                </svg>
+              </div>
+              <div class="contact-detail-text">
+                <span class="contact-detail-label">Telefon</span>
+                <span class="contact-detail-value"><a href="tel:+420733737283">+420 733 737 283</a></span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div class="contact-detail-text">
+                <span class="contact-detail-label">E-mail</span>
+                <span class="contact-detail-value"><a href="mailto:info@ozvena.info">info@ozvena.info</a></span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="contact-detail-text">
+                <span class="contact-detail-label">Oblast působení</span>
+                <span class="contact-detail-value">Středočeský kraj a okolí Prahy</span>
+              </div>
+            </div>
+
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div class="contact-detail-text">
+                <span class="contact-detail-label">Právní forma</span>
+                <span class="contact-detail-value">Společnost Ozvěna z.s.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <form id="contact-form" novalidate aria-labelledby="form-heading">
+            <h3 id="form-heading" style="color:#fff; margin-bottom: 1.5rem; font-size: 1.1rem;">Poptávkový formulář</h3>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="f-name">Jméno a příjmení *</label>
+                <input type="text" id="f-name" name="name" required autocomplete="name" placeholder="Jan Novák" />
+              </div>
+
+              <div class="form-group">
+                <label for="f-org">Organizace / obec</label>
+                <input type="text" id="f-org" name="org" autocomplete="organization" placeholder="Obec Vzorná" />
+              </div>
+
+              <div class="form-group">
+                <label for="f-email">E-mail *</label>
+                <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="jan@obec.cz" />
+              </div>
+
+              <div class="form-group">
+                <label for="f-phone">Telefon</label>
+                <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="+420 000 000 000" />
+              </div>
+
+              <div class="form-group full">
+                <label for="f-service">Typ služby</label>
+                <select id="f-service" name="service">
+                  <option value="">— vyberte typ služby —</option>
+                  <option value="chranena-uzemi">Péče o chráněná území</option>
+                  <option value="verejna-zelen">Veřejná zeleň a parky</option>
+                  <option value="zahrada">Soukromá zahrada</option>
+                  <option value="pruzkum">Biologický průzkum</option>
+                  <option value="arboristika">Arboristika a řezy stromů</option>
+                  <option value="vzdelavani">Vzdělávání a exkurze</option>
+                  <option value="revitalizace">Revitalizace krajiny</option>
+                  <option value="jine">Jiné</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="f-location">Lokalita / adresa</label>
+                <input type="text" id="f-location" name="location" placeholder="Kde se nachází území nebo zahrada?" />
+              </div>
+
+              <div class="form-group full">
+                <label for="f-message">Popis situace *</label>
+                <textarea id="f-message" name="message" required placeholder="Čím konkrétněji popíšete situaci, tím lépe dokážeme navrhnout správný postup…"></textarea>
+              </div>
+
+            </div>
+
+            <div id="form-status" role="alert" aria-live="polite" style="display:none; margin-top: 1rem; padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600;"></div>
+
+            <p class="form-note">
+              * Povinná pole. Odpovíme co nejdříve — obvykle do 2 pracovních dnů.
+            </p>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary">
+                Odeslat poptávku
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+              </button>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+  ===================================================== -->
+  <footer class="footer" aria-label="Zápatí stránky">
+    <div class="container">
+
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <img src="logo/ozvena-logo-white.png" alt="Ozvěna z.s." />
+          <p>Odborná péče o přírodu, krajinu a zeleň. Pomáháme obcím, institucím, firmám i soukromým klientům pečovat o svá místa s ohledem na jejich přírodní hodnotu.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Služby</h4>
+          <ul>
+            <li><a href="#sluzby">Péče o chráněná území</a></li>
+            <li><a href="#sluzby">Veřejná zeleň a zahrady</a></li>
+            <li><a href="#sluzby">Biologické průzkumy</a></li>
+            <li><a href="#sluzby">Vzdělávání a osvěta</a></li>
+            <li><a href="#sluzby">Arboristika</a></li>
+            <li><a href="#sluzby">Revitalizace krajiny</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kontakt</h4>
+          <ul>
+            <li><a href="mailto:info@ozvena.info">info@ozvena.info</a></li>
+            <li><a href="tel:+420733737283">+420 733 737 283</a></li>
+            <li><a href="#pro-koho">Obce a města</a></li>
+            <li><a href="#pro-koho">Instituce</a></li>
+            <li><a href="#pro-koho">Firmy</a></li>
+            <li><a href="#pro-koho">Soukromí klienti</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Společnost Ozvěna z.s. Všechna práva vyhrazena.</p>
+        <nav class="footer-legal" aria-label="Právní dokumenty">
+          <a href="#">Ochrana osobních údajů</a>
+          <a href="#">Podmínky použití</a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Zpět nahoru">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"/>
+    </svg>
+  </button>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ===================================================== -->
+  <script>
+    // ─── Hero slideshow ─────────────────────────────────
+    (function() {
+      const slides = document.querySelectorAll('.hero-slide');
+      const indicators = document.querySelectorAll('.hero-indicator');
+      let current = 0;
+      let timer;
+
+      function goTo(index) {
+        slides[current].classList.remove('active');
+        indicators[current].classList.remove('active');
+        indicators[current].setAttribute('aria-selected', 'false');
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        indicators[current].classList.add('active');
+        indicators[current].setAttribute('aria-selected', 'true');
+      }
+
+      function next() { goTo(current + 1); }
+
+      function startTimer() {
+        clearInterval(timer);
+        timer = setInterval(next, 5500);
+      }
+
+      indicators.forEach(btn => {
+        btn.addEventListener('click', () => {
+          goTo(parseInt(btn.dataset.slide));
+          startTimer();
+        });
+      });
+
+      startTimer();
+    })();
+
+
+    // ─── Navigation scroll state ─────────────────────────
+    (function() {
+      const nav = document.getElementById('nav');
+      let ticking = false;
+
+      function updateNav() {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(updateNav); ticking = true; }
+      }, { passive: true });
+
+      updateNav();
+    })();
+
+
+    // ─── Active nav link on scroll ───────────────────────
+    (function() {
+      const links = document.querySelectorAll('.nav-links a');
+      const sections = document.querySelectorAll('section[id]');
+
+      function updateActive() {
+        let active = '';
+        sections.forEach(section => {
+          const top = section.getBoundingClientRect().top;
+          if (top <= 100) active = section.id;
+        });
+        links.forEach(a => {
+          const href = a.getAttribute('href').slice(1);
+          a.classList.toggle('active', href === active);
+        });
+      }
+
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    })();
+
+
+    // ─── Mobile menu ─────────────────────────────────────
+    (function() {
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+
+      function toggle(open) {
+        hamburger.classList.toggle('open', open);
+        mobileMenu.classList.toggle('open', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      hamburger.addEventListener('click', () => toggle(!hamburger.classList.contains('open')));
+      mobileLinks.forEach(a => a.addEventListener('click', () => toggle(false)));
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') toggle(false);
+      });
+    })();
+
+
+    // ─── Back to top ─────────────────────────────────────
+    (function() {
+      const btn = document.getElementById('back-to-top');
+
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('visible', window.scrollY > 400);
+      }, { passive: true });
+
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+
+
+    // ─── Fade-in on scroll ───────────────────────────────
+    (function() {
+      const items = document.querySelectorAll('.fade-in');
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      items.forEach(el => observer.observe(el));
+    })();
+
+
+    // ─── Gallery lightbox ────────────────────────────────
+    (function() {
+      const items   = Array.from(document.querySelectorAll('.gallery-item'));
+      const lb      = document.getElementById('lightbox');
+      const lbImg   = document.getElementById('lb-img');
+      const lbCat   = document.getElementById('lb-cat');
+      const lbName  = document.getElementById('lb-name');
+      const lbCount = document.getElementById('lb-counter');
+      let current   = 0;
+
+      function open(index) {
+        current = (index + items.length) % items.length;
+        const el = items[current];
+        lbImg.src    = el.dataset.src;
+        lbImg.alt    = el.dataset.name;
+        lbCat.textContent  = el.dataset.cat;
+        lbName.textContent = el.dataset.name;
+        lbCount.textContent = (current + 1) + ' / ' + items.length;
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('lb-close').focus();
+      }
+
+      function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        items[current].focus();
+      }
+
+      items.forEach((el, i) => el.addEventListener('click', () => open(i)));
+
+      document.getElementById('lb-close').addEventListener('click', close);
+      document.getElementById('lb-prev').addEventListener('click', () => open(current - 1));
+      document.getElementById('lb-next').addEventListener('click', () => open(current + 1));
+
+      lb.addEventListener('click', e => { if (e.target === lb) close(); });
+
+      document.addEventListener('keydown', e => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape')     close();
+        if (e.key === 'ArrowLeft')  open(current - 1);
+        if (e.key === 'ArrowRight') open(current + 1);
+      });
+
+      // Touch swipe
+      let touchX = 0;
+      lb.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend',   e => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 50) dx < 0 ? open(current + 1) : open(current - 1);
+      });
+    })();
+
+
+    // ─── Theme toggle ────────────────────────────────────
+    (function() {
+      const btn = document.getElementById('theme-toggle');
+      const html = document.documentElement;
+
+      btn.addEventListener('click', () => {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          html.removeAttribute('data-theme');
+          localStorage.setItem('ozvena-theme', 'light');
+        } else {
+          html.setAttribute('data-theme', 'dark');
+          localStorage.setItem('ozvena-theme', 'dark');
+        }
+      });
+    })();
+
+
+    // ─── Contact form (demo — no backend) ────────────────
+    (function() {
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = form.querySelector('#f-name').value.trim();
+        const email = form.querySelector('#f-email').value.trim();
+        const message = form.querySelector('#f-message').value.trim();
+
+        if (!name || !email || !message) {
+          status.style.display = 'block';
+          status.style.background = 'rgba(232,93,46,0.15)';
+          status.style.border = '1px solid rgba(232,93,46,0.4)';
+          status.style.color = '#ffb09e';
+          status.textContent = 'Vyplňte prosím všechna povinná pole (jméno, e-mail a popis situace).';
+          return;
+        }
+
+        const submitBtn = form.querySelector('[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Odesílám…';
+
+        // Simulate send (replace with actual fetch/FormData to your backend)
+        setTimeout(() => {
+          status.style.display = 'block';
+          status.style.background = 'rgba(139,187,7,0.15)';
+          status.style.border = '1px solid rgba(139,187,7,0.4)';
+          status.style.color = '#c8e87c';
+          status.textContent = 'Děkujeme! Vaši zprávu jsme přijali a ozveme se co nejdříve.';
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Odeslat poptávku <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>';
+        }, 1200);
+      });
+    })();
+  </script>
+
+</body>
+</html>
